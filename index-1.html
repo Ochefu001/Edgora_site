@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07060b">
+<title>Edgora | Track. Analyse. Find your edge.</title>
+<meta name="description" content="Edgora is a smarter trading companion. Track your trades, understand your performance, improve your strategy and grow consistently.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307060b'/%3E%3Cpath d='M12 44l14-14 9 9 17-19' fill='none' stroke='%239b4dea' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M38 19h15v15' fill='none' stroke='%239b4dea' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060b; --s1:#100e16; --s2:#16131e; --s3:#1d1927;
+  --line:rgba(255,255,255,.09);
+  --ink:#fff; --mute:#a7a5b3;
+  --p1:#4c1d95; --p2:#7e32c8; --p3:#9b4dea; --p4:#c084fc;
+  --pos:#22c55e; --star:#f5b82e;
+  --f:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --brand:"Michroma","Eurostile","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ol{margin:0;padding:0}
+ol{list-style:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,5.6vw,28px)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--p4);outline-offset:3px}
+
+/* background curves */
+.page{position:relative;isolation:isolate}
+.bg{position:absolute;left:0;right:0;top:0;height:980px;z-index:-1;pointer-events:none;overflow:hidden}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 40% at 78% 20%,rgba(139,63,217,.20),transparent 70%)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(7,6,11,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:block;line-height:0}
+.logo img{display:block;height:clamp(30px,8.4vw,40px);width:auto}
+#menu{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#fff;cursor:pointer;padding:0}
+#menu svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+nav{display:none;position:absolute;left:0;right:0;top:78px;background:rgba(16,14,22,.98);border-bottom:1px solid var(--line);flex-direction:column;padding:8px clamp(16px,5.6vw,28px) 20px}
+nav.open{display:flex}
+nav a.l{padding:15px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--mute)}
+nav a.l:hover{color:#fff}
+nav .btn{margin-top:16px}
+@media (min-width:820px){
+  #menu{display:none}
+  nav,nav.open{display:flex;position:static;flex-direction:row;align-items:center;gap:6px;background:none;border:0;padding:0}
+  nav a.l{border:0;padding:8px 14px;font-size:15px}
+  nav .btn{margin:0 0 0 10px}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:600;border-radius:999px;border:1px solid transparent;padding:clamp(12px,3.4vw,15px) clamp(16px,4.4vw,28px);font-size:clamp(13.5px,3.6vw,16px);cursor:pointer;transition:filter .15s,border-color .15s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.p{background:linear-gradient(95deg,#4a1a8f 0%,#7a2fc4 100%);border-color:rgba(192,132,252,.45);color:#fff;box-shadow:0 8px 28px rgba(126,50,200,.28)}
+.btn.p:hover{filter:brightness(1.15)}
+.btn.g{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.38);color:#fff}
+.btn.g:hover{border-color:var(--p4)}
+.btn.sm{padding:10px 20px;font-size:14.5px}
+
+/* delete notice */
+#delmsg{display:none;margin:4px 0 0;border:1px solid rgba(192,132,252,.4);background:rgba(155,77,234,.1);color:#e9d5ff;border-radius:16px;padding:14px 18px;text-align:center;font-weight:600}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);grid-template-areas:"copy stage" "cta cta";column-gap:1%;align-items:center;padding:18px 0 0}
+.copy{grid-area:copy;position:relative;z-index:2}
+.hero h1{font-weight:800;font-size:clamp(25px,7vw,76px);white-space:nowrap;line-height:1.08;letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--p3);background:linear-gradient(95deg,#a855f7,#8b3fd9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
+.lead{color:#c3c1cd;font-size:clamp(14px,3vw,21px);line-height:1.5;margin-top:clamp(14px,3vw,24px);max-width:23em}
+.cta{grid-area:cta;display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;z-index:2}
+.stage{grid-area:stage;perspective:1100px;padding:10px 0 20px 4px;position:relative;z-index:1}
+@media (min-width:760px){
+  .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"copy stage" "cta stage";grid-template-rows:auto auto;align-content:center;padding-top:34px}
+  .copy{align-self:end}
+  .cta{align-self:start;margin-top:34px}
+  .stage{padding:0}
+}
+
+/* phone preview (image taken from the design mockup) */
+.shot{display:block;width:122%;max-width:430px;margin:0 0 0 -16%;height:auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+@media (min-width:760px){.shot{width:100%;margin:0 auto}}
+
+/* feature strip */
+.strip{margin-top:clamp(30px,6vw,64px);display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3.2vw,30px) 4px}
+.strip div{position:relative;text-align:center;padding:0 4px;font-size:clamp(12px,3.2vw,17px);line-height:1.3;color:#dcdae6;font-weight:500}
+.strip div+div::before{content:"";position:absolute;left:0;top:6%;bottom:6%;width:1px;background:var(--line)}
+.strip svg{display:block;width:clamp(30px,6.4vw,46px);height:clamp(30px,6.4vw,46px);margin:0 auto clamp(8px,1.6vw,12px);stroke:#c9c7d3;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.strip svg .f{fill:#c9c7d3;stroke:none}
+
+/* how it works */
+.how{margin-top:clamp(44px,8vw,84px)}
+.eb{display:flex;align-items:center;gap:12px;color:var(--p4);font-weight:600;font-size:clamp(15px,3.4vw,18px)}
+.eb::before{content:"";width:clamp(30px,6vw,44px);height:2px;background:var(--p3);border-radius:2px}
+.how h2{font-size:clamp(24px,6vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(20px,4vw,36px)}
+.steps li{position:relative;text-align:center;padding:0 clamp(2px,1.6vw,18px)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:clamp(21px,4vw,28px);left:calc(50% + clamp(30px,5.4vw,42px));width:calc(100% - clamp(60px,10.8vw,84px));height:1px;background:rgba(255,255,255,.22)}
+.n{display:grid;place-items:center;width:clamp(42px,8vw,56px);height:clamp(42px,8vw,56px);margin:0 auto clamp(10px,2vw,16px);border-radius:50%;background:#1b1824;border:1px solid var(--line);font-size:clamp(18px,3.6vw,24px);font-weight:600}
+.steps h3{font-size:clamp(15px,3.6vw,22px);font-weight:700}
+.steps p{color:var(--mute);font-size:clamp(12.5px,2.9vw,17px);line-height:1.45;margin-top:4px}
+
+/* testimonial */
+.quote{margin-top:clamp(32px,6vw,56px);position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch;background:linear-gradient(120deg,#14111c,#0e0c14);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:clamp(170px,32vw,260px)}
+.quote .t{padding:clamp(18px,4vw,36px) clamp(16px,3vw,32px);align-self:center}
+.qm{width:clamp(22px,4vw,34px);height:auto;fill:#6f6b80;display:block;margin-bottom:6px}
+.quote blockquote{margin:0;font-size:clamp(15px,3.6vw,26px);line-height:1.35;font-weight:500;max-width:19em}
+.who{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin-top:clamp(12px,2.4vw,20px)}
+.who b{display:block;font-size:clamp(14px,2.8vw,18px)}
+.who span{display:block;color:var(--mute);font-size:clamp(12px,2.4vw,15px)}
+.stars{display:flex;gap:3px}
+.stars svg{width:clamp(14px,2.8vw,20px);height:auto;fill:var(--star)}
+.quote .pic{position:relative;background:#15131c}
+.quote .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 20%}
+
+/* final call to action */
+.final{margin-top:clamp(24px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border-radius:30px;padding:clamp(20px,4vw,32px) clamp(20px,4vw,40px);border:1px solid rgba(192,132,252,.28);background:radial-gradient(ellipse 60% 120% at 100% 100%,rgba(126,50,200,.38),transparent 70%),linear-gradient(120deg,#15121e,#0c0a12)}
+.final h2{font-size:clamp(20px,4.6vw,32px);font-weight:700;letter-spacing:-.015em}
+.final p{color:var(--mute);font-size:clamp(13px,2.6vw,17px);margin-top:4px}
+
+/* footer */
+footer{margin-top:clamp(48px,8vw,80px);border-top:1px solid var(--line);padding:34px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:18px 36px;justify-content:space-between}
+.foot .fb{display:block;height:34px;width:auto;margin-bottom:10px}
+.fl{display:flex;gap:8px 22px;flex-wrap:wrap;align-content:flex-start}
+.fl a:hover{color:#fff}
+.risk{margin-top:22px;font-size:12.5px;line-height:1.6;max-width:62em;opacity:.85}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 941 980" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2140" stop-opacity=".55"/><stop offset="1" stop-color="#2b2140" stop-opacity="0"/></linearGradient>
+        <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1730" stop-opacity=".9"/><stop offset="1" stop-color="#07060b" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M300 0 C520 40 640 200 941 120 L941 0 Z" fill="url(#w1)"/>
+      <path d="M0 660 C170 610 330 720 560 650 C720 600 840 560 941 520 L941 980 L0 980 Z" fill="url(#w2)"/>
+      <path d="M0 660 C170 610 330 720 560 650 C720 600 840 560 941 520" fill="none" stroke="rgba(168,85,247,.16)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <header><div class="wrap bar">
+    <a href="index.html" class="logo" aria-label="Edgora home"><img src="edgora-logo.png" width="609" height="120" alt="Edgora"></a>
+    <button id="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="nav"><a class="l" href="#features">Features</a><a class="l" href="#how">How it works</a><a class="l" href="login.html">Log in</a><a class="btn p sm" href="signup.html">Get started</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <div id="delmsg" role="status">Your Edgora account and its data have been permanently deleted. We're sorry to see you go.</div>
+
+    <section class="hero">
+      <div class="copy">
+        <h1>Track. Analyse.<br>Find <em>Your Edge.</em></h1>
+        <p class="lead">A smarter trading companion to help you understand your performance, improve your strategy and grow consistently.</p>
+      </div>
+      <div class="cta">
+        <a class="btn p" href="signup.html">Get Started Free <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn g" href="#how">Learn More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg></a>
+      </div>
+
+      <div class="stage"><img class="shot" src="edgora-phone.png" width="365" height="625" alt="Edgora app showing net profit and loss, win rate and trade counts" fetchpriority="high"></div>
+    </section>
+
+    <section class="strip" id="features" aria-label="What Edgora helps you do">
+      <div><svg viewBox="0 0 48 48"><rect class="f" x="6" y="26" width="9" height="16" rx="1.5"/><rect class="f" x="19.5" y="16" width="9" height="26" rx="1.5"/><rect class="f" x="33" y="6" width="9" height="36" rx="1.5"/></svg>Track<br>Trades</div>
+      <div><svg viewBox="0 0 48 48"><path d="M24 8v32M24 12c-3-5-11-4-12 2-4 1-5 6-2 9-2 3 0 8 5 8 2 4 8 4 9 0M24 12c3-5 11-4 12 2 4 1 5 6 2 9 2 3 0 8-5 8-2 4-8 4-9 0M16 22c3 0 5 2 5 5M32 22c-3 0-5 2-5 5"/></svg>Analyse<br>Performance</div>
+      <div><svg viewBox="0 0 48 48"><circle cx="22" cy="26" r="15"/><circle cx="22" cy="26" r="9"/><circle cx="22" cy="26" r="3"/><path d="M22 26L38 10M34 6v8h8M38 10l5-5"/></svg>Improve<br>Consistency</div>
+      <div><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="5"/><path d="M15 5v8M33 5v8M6 19h36"/><rect class="f" x="14" y="25" width="6" height="5" rx="1"/><rect class="f" x="26" y="25" width="6" height="5" rx="1"/><rect class="f" x="14" y="34" width="6" height="5" rx="1"/><rect class="f" x="26" y="34" width="6" height="5" rx="1"/></svg>Plan<br>Smarter</div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="eb">How It Works</div>
+      <h2>Get Started in 3 Simple Steps</h2>
+      <ol class="steps">
+        <li><div class="n">1</div><h3>Sign Up</h3><p>Create your free EDGORA account.</p></li>
+        <li><div class="n">2</div><h3>Record &amp; Analyse</h3><p>Log trades, review performance.</p></li>
+        <li><div class="n">3</div><h3>Improve</h3><p>Refine your strategy and find your edge.</p></li>
+      </ol>
+    </section>
+
+    <section class="quote" aria-label="What traders say">
+      <div class="t">
+        <svg class="qm" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V13C0 5 4 1 12 0v5c-4 1-6 3-6 6h6v13zM18 24V13c0-8 4-12 12-13v5c-4 1-6 3-6 6h6v13z"/></svg>
+        <blockquote>&ldquo;EDGORA has completely changed how I track my trades. I now know what works and what to avoid.&rdquo;</blockquote>
+        <div class="who"><div><b>Emeka D.</b><span>Forex Trader</span></div>
+          <div class="stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path id="st" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.1 5.5 22l1.7-7.4-5.7-5L9 8.9z"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div></div>
+      </div>
+      <div class="pic"><img src="edgora-user.png" width="280" height="214" alt="Emeka D., forex trader"></div>
+    </section>
+
+    <section class="final" aria-label="Create an account">
+      <div><h2>Ready to find your edge?</h2><p>Join thousands of traders using EDGORA to improve and grow.</p></div>
+      <a class="btn p" href="signup.html">Create Free Account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <div class="foot">
+      <div><img class="fb" src="edgora-logo.png" width="609" height="120" alt="Edgora">Track. Analyse. Find your edge.</div>
+      <div class="fl"><a href="#features">Features</a><a href="#how">How it works</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="your-data.html">Your Trading Data</a></div>
+    </div>
+    <p class="risk">Risk warning: Trading leveraged products such as forex, CFDs and crypto carries a high level of risk and may not suit everyone. Edgora provides tools for recording and analysis only and does not give financial advice. Past results do not guarantee future performance.</p>
+    <p style="margin-top:14px">&copy; <span id="yr">2026</span> Edgora</p>
+  </div></footer>
+</div>
+<script>
+(function(){var b=document.getElementById("menu"),n=document.getElementById("nav");
+b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+n.addEventListener("click",function(e){if(e.target.tagName=="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+document.getElementById("yr").textContent=new Date().getFullYear();
+if(/[?&]deleted=1/.test(location.search)){document.getElementById("delmsg").style.display="block";try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}})();
+</script>
+</body>
+</html>
